@@ -14,7 +14,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="雙寶2027跨年" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF7F2'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23B84A39' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='26' font-weight='900' fill='%23B84A39' font-family='serif'%3E%E6%97%85%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image" content="./daruma-icon.jpg" />
+  <link id="app-favicon" rel="icon" type="image/jpeg" href="./daruma-icon.jpg" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="./daruma-icon.jpg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -311,7 +313,7 @@
           </p>
         </div>
 
-        <!-- 1. 雙日異動步驟卡片（單欄適配手機） -->
+        <!-- 1. 雙日異動步驟卡片 -->
         <div class="space-y-4">
           <!-- 12/27 -->
           <article class="editorial-box overflow-hidden">
@@ -403,7 +405,7 @@
           </article>
         </div>
 
-        <!-- 2. 關鍵卡點速查（手機無橫滑卡片列） -->
+        <!-- 2. 關鍵卡點速查 -->
         <div class="editorial-box overflow-hidden">
           <div class="bg-cream border-b border-hairline px-4 py-3 flex items-center justify-between gap-2">
             <h3 class="font-serif font-bold text-[15px] text-ink">12/27–28 關鍵卡點速查</h3>
@@ -453,7 +455,7 @@
           </div>
         </div>
 
-        <!-- 3. 新穗高購票方案比較（手機卡片式對照） -->
+        <!-- 3. 新穗高購票方案比較 -->
         <div class="editorial-box overflow-hidden">
           <div class="bg-cream border-b border-hairline px-4 py-3 space-y-1">
             <h3 class="font-serif font-bold text-[15px] text-ink">新穗高購票方案比較（看天氣二選一）</h3>
@@ -496,7 +498,7 @@
           </div>
         </div>
 
-        <!-- 4. 濃飛巴士 2026 冬季完整時刻表（4 子分頁，手機無橫滑卡片式時刻） -->
+        <!-- 4. 濃飛巴士 2026 冬季完整時刻表 -->
         <div class="editorial-box overflow-hidden">
           <div class="bg-ink text-washi px-4 py-3.5">
             <div class="flex items-center justify-between gap-2">
@@ -506,7 +508,7 @@
             <h3 class="font-serif font-bold text-base mt-0.5">濃飛巴士 2026 冬季來回時刻表</h3>
           </div>
 
-          <!-- 4 子分頁切換按鈕（2x2 格線免橫滑） -->
+          <!-- 4 子分頁切換按鈕 -->
           <div class="grid grid-cols-2 gap-1.5 bg-cream border-b border-hairline p-2">
             <button onclick="switchBusTab('shin-go')" id="bus-tab-shin-go" class="bus-tab-btn px-2.5 py-2 text-xs font-serif font-bold rounded-[2px] bg-ink text-washi transition-colors text-center">
               新穗高去程（5號）
@@ -522,7 +524,6 @@
             </button>
           </div>
 
-          <!-- 時刻表容器 -->
           <div id="bus-timetable-container">
             <!-- 由 JS 動態渲染 -->
           </div>
@@ -560,21 +561,36 @@
   </div>
 
   <!-- ==========================================
-       固定底部導覽列（與 480px 主體同寬對齊，支援 safe-area）
+       固定底部導覽列（極細日系線條圖示，支援 safe-area）
        ========================================== -->
   <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-washi/95 backdrop-blur-md border-t border-hairline safe-bottom">
     <div class="grid grid-cols-3 divide-x divide-hairline">
-      <button onclick="switchMainTab('itinerary')" id="mob-tab-itinerary" class="mob-tab-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-vermilion font-serif font-bold">
-        <span class="text-sm leading-none">📅</span>
-        <span class="text-[11px]">每日行程</span>
+      <button onclick="switchMainTab('itinerary')" id="mob-tab-itinerary" class="mob-tab-btn py-2.5 flex flex-col items-center justify-center gap-1 text-vermilion font-serif font-bold">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span class="text-[11px] leading-none">每日行程</span>
       </button>
-      <button onclick="switchMainTab('takayama')" id="mob-tab-takayama" class="mob-tab-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-stone font-serif font-medium">
-        <span class="text-sm leading-none">❄️</span>
-        <span class="text-[11px]">高山異動＆巴士</span>
+      <button onclick="switchMainTab('takayama')" id="mob-tab-takayama" class="mob-tab-btn py-2.5 flex flex-col items-center justify-center gap-1 text-stone font-serif font-medium">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="2" x2="12" y2="22"></line>
+          <line x1="3.34" y1="7" x2="20.66" y2="17"></line>
+          <line x1="20.66" y1="7" x2="3.34" y2="17"></line>
+          <polyline points="9 5 12 8 15 5"></polyline>
+          <polyline points="9 19 12 16 15 19"></polyline>
+        </svg>
+        <span class="text-[11px] leading-none">高山異動＆巴士</span>
       </button>
-      <button onclick="switchMainTab('vjw')" id="mob-tab-vjw" class="mob-tab-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-stone font-serif font-medium">
-        <span class="text-sm leading-none">🛂</span>
-        <span class="text-[11px]">入境速查</span>
+      <button onclick="switchMainTab('vjw')" id="mob-tab-vjw" class="mob-tab-btn py-2.5 flex flex-col items-center justify-center gap-1 text-stone font-serif font-medium">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <circle cx="12" cy="10" r="3"></circle>
+          <line x1="8" y1="17" x2="16" y2="17"></line>
+        </svg>
+        <span class="text-[11px] leading-none">入境速查</span>
       </button>
     </div>
   </nav>
@@ -588,9 +604,6 @@
        JavaScript 資料與互動邏輯
        ========================================== -->
   <script>
-    // ------------------------------------------
-    // 1. 11 天完整行程＋氣象預測資料 (12/25 – 1/4)
-    // ------------------------------------------
     const ITINERARY_DATA = [
       {
         id: '12-25',
@@ -1273,9 +1286,6 @@
       }
     ];
 
-    // ------------------------------------------
-    // 2. 濃飛巴士 2026 冬季完整時刻表資料
-    // ------------------------------------------
     const BUS_TIMETABLES = {
       'shin-go': {
         headers: ['高山BC發', '平湯溫泉到／發', '新穗高索道到', '銜接第 1 纜車／備註'],
@@ -1348,9 +1358,6 @@
       }
     };
 
-    // ------------------------------------------
-    // 3. Visit Japan Web 速查資料（9 個欄位）
-    // ------------------------------------------
     const VJW_FIELDS = [
       { label: '抵達日本預定日期', value: '2026/12/25', note: '' },
       { label: '出發地', value: 'Kaohsiung', note: '高雄 KHH' },
@@ -1363,9 +1370,6 @@
       { label: '日本聯絡電話（不加連字號）', value: '0663097755', note: '' }
     ];
 
-    // ------------------------------------------
-    // 工具函式：安全複製文字（相容行動瀏覽器與 iframe）
-    // ------------------------------------------
     let toastTimer = null;
     function copyText(text, btnEl) {
       const textarea = document.createElement('textarea');
@@ -1408,9 +1412,6 @@
       }, 2000);
     }
 
-    // ------------------------------------------
-    // 渲染：11 日氣溫走勢＆折疊切換
-    // ------------------------------------------
     function toggleWeatherOverview() {
       const body = document.getElementById('weather-overview-body');
       const label = document.getElementById('weather-toggle-label');
@@ -1457,9 +1458,6 @@
       }).join('');
     }
 
-    // ------------------------------------------
-    // 渲染：Tab 1 每日行程
-    // ------------------------------------------
     let activeDayFilter = 'all';
 
     function getToneBadge(tone, label) {
@@ -1615,9 +1613,6 @@
       }).join('');
     }
 
-    // ------------------------------------------
-    // 渲染：Tab 2 濃飛巴士時刻表子分頁
-    // ------------------------------------------
     function switchBusTab(key) {
       document.querySelectorAll('.bus-tab-btn').forEach(btn => {
         btn.classList.remove('bg-ink', 'text-washi');
@@ -1684,9 +1679,6 @@
       `;
     }
 
-    // ------------------------------------------
-    // 渲染：Tab 3 Visit Japan Web 速查
-    // ------------------------------------------
     function renderVjw() {
       const container = document.getElementById('vjw-list');
       container.innerHTML = VJW_FIELDS.map(f => `
@@ -1703,9 +1695,6 @@
       `).join('');
     }
 
-    // ------------------------------------------
-    // 主分頁切換（固定底部導覽）
-    // ------------------------------------------
     function switchMainTab(tabId) {
       document.querySelectorAll('.main-panel').forEach(p => p.classList.add('hidden'));
       const target = document.getElementById(`panel-${tabId}`);
@@ -1724,7 +1713,27 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function syncAppleTouchIcon() {
+      try {
+        const fav = document.getElementById('app-favicon');
+        const touch = document.getElementById('apple-touch-icon');
+        if (!fav || !touch || !fav.href) return;
+        if (touch.getAttribute('href')) return;
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 180, 180);
+          touch.href = canvas.toDataURL('image/png');
+        };
+        img.src = fav.href;
+      } catch (e) {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      syncAppleTouchIcon();
       renderDatePills();
       renderWeatherTrend();
       renderItinerary();
